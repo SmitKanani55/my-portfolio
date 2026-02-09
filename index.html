@@ -6,19 +6,45 @@
     <title>Smit Kanani | Developer Portfolio</title>
     <link rel="icon" type="image/jpeg" href="https://googleusercontent.com/file_content/2">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        /* --- General Styles --- */
+        :root {
+            --green: #4ade80;
+            --blue: #60a5fa;
+            --purple: #c084fc;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0a0a0a;
+            background-color: var(--dark-bg);
             color: #EAEAEA;
             overflow-x: hidden;
         }
 
-        /* --- 3D Canvas Container --- */
+        .section-spacing {
+            padding: 4rem 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .section-spacing {
+                padding: 6rem 2rem;
+            }
+        }
+
         #canvas-container {
             position: fixed;
             top: 0;
@@ -28,14 +54,13 @@
             z-index: -1;
         }
 
-        /* --- Preloader Styles --- */
         #preloader {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: #0a0a0a;
+            background-color: var(--dark-bg);
             z-index: 9999;
             display: flex;
             align-items: center;
@@ -48,7 +73,7 @@
         }
         .preloader-content {
             font-family: 'Fira Code', monospace;
-            color: #4ade80;
+            color: var(--green);
             text-align: left;
             width: 90%;
             max-width: 600px;
@@ -61,7 +86,7 @@
             display: inline-block;
             width: 0.5em;
             height: 1.2em;
-            background-color: #4ade80;
+            background-color: var(--green);
             animation: blink 1s step-end infinite;
             vertical-align: middle;
         }
@@ -73,9 +98,8 @@
             transition: opacity 0.3s ease-in-out;
         }
 
-        /* --- Animated Gradient Text for Header --- */
         .animated-gradient-text {
-            background: linear-gradient(90deg, #4ade80, #60a5fa, #c084fc, #4ade80);
+            background: linear-gradient(90deg, var(--green), var(--blue), var(--purple), var(--green));
             background-size: 200% 200%;
             -webkit-background-clip: text;
             background-clip: text;
@@ -89,7 +113,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* --- Modal Styles --- */
         .modal-content::-webkit-scrollbar { width: 8px; }
         .modal-content::-webkit-scrollbar-track { background: #2d2d2d; }
         .modal-content::-webkit-scrollbar-thumb {
@@ -101,7 +124,6 @@
         .modal-enter-active { opacity: 1; transform: scale(1); transition: opacity 300ms, transform 300ms; }
         .modal-exit-active { opacity: 0; transform: scale(0.95); transition: opacity 300ms, transform 300ms; }
 
-        /* --- Enhanced & Animated Terminal Styles --- */
         @keyframes terminal-glow {
             0%   { box-shadow: 0 0 25px rgba(74, 222, 128, 0.5), 0 0 10px rgba(74, 222, 128, 0.3); }
             33%  { box-shadow: 0 0 25px rgba(96, 165, 250, 0.5), 0 0 10px rgba(96, 165, 250, 0.3); }
@@ -124,7 +146,7 @@
             word-wrap: break-word;
         }
         .terminal-output a, .bot-message a, .personal-links a {
-            color: #60a5fa;
+            color: var(--blue);
             text-decoration: underline;
             transition: color 0.2s ease-in-out;
         }
@@ -132,18 +154,18 @@
             color: #93c5fd;
         }
         .terminal-line { display: flex; align-items: center; width: 100%; }
-        .prompt { color: #4ade80; margin-right: 0.5rem; }
+        .prompt { color: var(--green); margin-right: 0.5rem; }
         .cursor {
             display: inline-block;
             width: 0.5em;
             height: 1.2em;
-            background-color: #4ade80;
+            background-color: var(--green);
             animation: blink 1s step-end infinite;
             margin-left: 2px;
         }
         @keyframes blink {
             from, to { background-color: transparent; }
-            50% { background-color: #4ade80; }
+            50% { background-color: var(--green); }
         }
         .terminal-input {
             background: transparent;
@@ -157,9 +179,8 @@
             padding: 0;
         }
 
-        /* --- 3D Tilt Project Card Styles --- */
         .project-card {
-            background: #1a1a1a;
+            background: var(--card-bg);
             border-radius: 1rem;
             overflow: hidden;
             position: relative;
@@ -202,7 +223,6 @@
             pointer-events: none;
         }
 
-        /* --- Pulsing & Animated Chatbot --- */
         @keyframes pulse {
             0%, 100% { transform: scale(1); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3); }
             50% { transform: scale(1.1); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5); }
@@ -221,7 +241,7 @@
         .loader {
             width: 1rem;
             height: 1rem;
-            border: 2px solid #4ade80;
+            border: 2px solid var(--green);
             border-bottom-color: transparent;
             border-radius: 50%;
             display: inline-block;
@@ -231,25 +251,171 @@
         }
         @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* --- Chatbot Styles --- */
         #chat-widget { position: fixed; bottom: 2rem; right: 2rem; z-index: 1000; }
-        #chat-button { background-color: #2563eb; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-        #chat-container { position: fixed; bottom: 6.5rem; right: 2rem; width: 350px; height: 500px; background-color: #1a1a1a; border-radius: 1rem; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; overflow: hidden; transform-origin: bottom right; transition: transform 0.3s ease-out, opacity 0.3s ease-out; }
+        #chat-button { background-color: #2563eb; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; }
+        #chat-container { position: fixed; bottom: 6.5rem; right: 2rem; width: 350px; max-width: calc(100vw - 2rem); height: 500px; background-color: var(--card-bg); border-radius: 1rem; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; overflow: hidden; transform-origin: bottom right; transition: transform 0.3s ease-out, opacity 0.3s ease-out; }
         .chat-header { background-color: #2563eb; color: white; padding: 1rem; font-weight: bold; text-align: center; }
         .chat-messages { flex-grow: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; }
-        .user-message { background-color: #2563eb; color: white; align-self: flex-end; border-bottom-right-radius: 0; }
-        .bot-message { background-color: #374151; color: #EAEAEA; align-self: flex-start; border-bottom-left-radius: 0; }
+        .user-message { background-color: #2563eb; color: white; align-self: flex-end; border-bottom-right-radius: 0; padding: 0.5rem 1rem; border-radius: 1rem; max-width: 80%; }
+        .bot-message { background-color: #374151; color: #EAEAEA; align-self: flex-start; border-bottom-left-radius: 0; padding: 0.5rem 1rem; border-radius: 1rem; max-width: 80%; }
         .chat-input-container { border-top: 1px solid #333; padding: 0.5rem; display: flex; }
         #chat-input { flex-grow: 1; background-color: #374151; border: 1px solid #4b5563; border-radius: 0.5rem; padding: 0.5rem; color: white; outline: none; }
         #chat-send { background-color: #2563eb; border: none; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; margin-left: 0.5rem; cursor: pointer; }
+
+        .music-dock {
+            background: rgba(26, 26, 26, 0.9);
+            border: 1px solid #333;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .track-info {
+            flex-grow: 1;
+        }
+
+        .track-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .track-item {
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .track-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--blue);
+        }
+
+        .track-item.active {
+            background: rgba(96, 165, 250, 0.2);
+            border-color: var(--blue);
+        }
+
+        .game-canvas {
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+            border: 2px solid #333;
+            border-radius: 1rem;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .game-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--green), var(--blue));
+            border: none;
+            border-radius: 0.5rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .game-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .info-reveal {
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid var(--green);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            animation: reveal-fade-in 0.5s ease-out;
+        }
+
+        @keyframes reveal-fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            #chat-container {
+                right: 1rem;
+                bottom: 5.5rem;
+            }
+            #chat-widget {
+                right: 1rem;
+                bottom: 1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .terminal {
+                animation: none;
+            }
+            #chat-button {
+                animation: none;
+            }
+        }
+
+        .hidden { display: none; }
     </style>
 </head>
 <body class="antialiased">
 
-    <!-- 3D Background -->
     <div id="canvas-container"></div>
 
-    <!-- Preloader -->
     <div id="preloader">
         <div class="preloader-content">
             <div id="preloader-text"></div>
@@ -257,17 +423,62 @@
         </div>
     </div>
 
-    <!-- Main Content (initially hidden) -->
     <div id="main-content" class="hidden">
-        <header class="text-center py-16 md:py-20">
+        <header class="text-center py-16 md:py-20" id="hero-section">
             <h1 class="text-4xl md:text-6xl font-bold tracking-tighter text-white animated-gradient-text">SMIT KANANI</h1>
             <p class="mt-4 text-lg md:text-xl text-gray-400 tracking-wide">Computer Science Enthusiast</p>
-            <p class="mt-8 max-w-2xl mx-auto text-gray-300">
+            <p class="mt-8 max-w-2xl mx-auto text-gray-300 px-4">
                 Innovative and solution-oriented developer with a passion for optimising performance and designing efficient algorithms. I thrive on solving complex challenges, particularly in C++, data structures, and system design.
             </p>
         </header>
 
-        <section id="terminal-section" class="mb-16 md:mb-24">
+        <section id="game-section" class="section-spacing">
+            <h2 class="section-title animated-gradient-text">Unlock My Profile</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-900 rounded-2xl p-6 border border-gray-700">
+                    <div class="flex justify-between items-center mb-4 flex-wrap gap-4">
+                        <div>
+                            <p class="text-xl font-bold text-white">Level: <span id="game-level">1</span></p>
+                            <p class="text-lg text-gray-400">Score: <span id="game-score">0</span></p>
+                        </div>
+                        <div>
+                            <p class="text-lg text-gray-400">Targets Hit: <span id="targets-hit">0</span> / <span id="targets-needed">5</span></p>
+                        </div>
+                    </div>
+                    <canvas id="game-canvas" class="game-canvas w-full" width="800" height="500"></canvas>
+                    <div class="game-controls">
+                        <button id="start-game-btn" class="game-btn">Start Game</button>
+                        <button id="pause-game-btn" class="game-btn" disabled>Pause</button>
+                        <p class="text-gray-400 text-sm flex-1">Hit the moving targets to unlock my skills, projects, education, and achievements!</p>
+                    </div>
+                    <div id="game-info-reveal"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="music-section" class="section-spacing">
+            <h2 class="section-title animated-gradient-text">Music Dock</h2>
+            <div class="max-w-4xl mx-auto music-dock">
+                <div class="music-controls">
+                    <button id="play-pause-btn" class="play-btn">
+                        <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg id="pause-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                        </svg>
+                    </button>
+                    <div class="track-info flex-1">
+                        <p class="text-sm text-gray-400">Now Playing</p>
+                        <p class="text-lg font-semibold text-white" id="current-track-name">Select a track</p>
+                    </div>
+                </div>
+                <div class="track-list" id="track-list"></div>
+            </div>
+        </section>
+
+        <section id="terminal-section" class="section-spacing">
+            <h2 class="section-title animated-gradient-text">Interactive Terminal</h2>
             <div class="terminal rounded-lg w-full max-w-4xl mx-auto h-80 p-4 flex flex-col">
                 <div id="terminal-output" class="terminal-output flex-grow overflow-y-auto text-sm pr-2"></div>
                 <form id="terminal-form" class="terminal-line mt-2">
@@ -278,7 +489,10 @@
             </div>
         </section>
 
-        <main id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10"></main>
+        <section id="projects-section" class="section-spacing">
+            <h2 class="section-title animated-gradient-text">Featured Projects</h2>
+            <main id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10"></main>
+        </section>
 
         <section class="personal-links text-center pt-12 pb-8">
             <p class="text-gray-400 italic">Curious about my non-coding life? Stalk me here (I don't mind)...</p>
@@ -324,8 +538,11 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         document.addEventListener('DOMContentLoaded', () => {
-            // --- 3D Scene Setup ---
+            let scrollY = 0;
+            
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
             const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -348,17 +565,31 @@
 
             const mouse = new THREE.Vector2();
             function onMouseMove(event) {
+                if (prefersReducedMotion) return;
                 mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
                 mouse.y = - (event.clientY / window.innerHeight) * 2 + 1;
             }
             window.addEventListener('mousemove', onMouseMove);
 
+            window.addEventListener('scroll', () => {
+                scrollY = window.scrollY;
+            });
+
             function animate3D() {
                 requestAnimationFrame(animate3D);
-                camera.position.x += (mouse.x * 0.5 - camera.position.x) * 0.02;
-                camera.position.y += (mouse.y * 0.5 - camera.position.y) * 0.02;
+                
+                if (!prefersReducedMotion) {
+                    camera.position.x += (mouse.x * 0.5 - camera.position.x) * 0.02;
+                    camera.position.y += (mouse.y * 0.5 - camera.position.y) * 0.02;
+                    
+                    const zoomFactor = scrollY * 0.001;
+                    camera.position.z = 5 + zoomFactor;
+                    
+                    stars.rotation.y = scrollY * 0.0001;
+                    stars.rotation.x = scrollY * 0.00005;
+                }
+                
                 camera.lookAt(scene.position);
-                stars.rotation.y += 0.0001;
                 renderer.render(scene, camera);
             }
             animate3D();
@@ -369,12 +600,12 @@
                 renderer.setSize(window.innerWidth, window.innerHeight);
             });
 
-            // --- DATA ---
             const projects = [
                 { id: 1, title: "MyDataStructures: A C++ Systems Project", shortName: "datastructures", description: "A comprehensive C++ project replicating core data structures like MyString, MyLinkedList, MyStack, and MyQueue from scratch without using the STL. This project was a deep dive into dynamic memory allocation, move semantics, operator overloading, and RAII principles.", thumbnailUrl: "https://placehold.co/600x400/1a1a1a/ffffff?text=Data+Structures", imageUrl: "https://placehold.co/800x800/1a1a1a/ffffff?text=MyDataStructures", projectUrl: "https://github.com/SmitKanani55/MyDataStructures" },
                 { id: 2, title: "OS Scheduling Algorithms", shortName: "scheduler", description: "Implemented various CPU scheduling algorithms (FCFS, SJF, Priority, Round Robin) in C++. Analysis showed that for I/O-bound workloads, the Round Robin implementation reduced average waiting time by 30% compared to FCFS.", thumbnailUrl: "https://placehold.co/600x400/2b2b2b/ffffff?text=OS+Scheduler", imageUrl: "https://placehold.co/800x800/2b2b2b/ffffff?text=OS_Scheduling", projectUrl: "https://github.com/SmitKanani55/" },
                 { id: 3, title: "Notes Web App", shortName: "notes", description: "Developed a responsive and user-friendly notes-taking web application using the MERN stack. Features include real-time dynamic title editing and instant note management (create, edit, delete).", thumbnailUrl: "https://placehold.co/600x400/3c3c3c/ffffff?text=Notes+App", imageUrl: "https://placehold.co/800x800/3c3c3c/ffffff?text=Notes_Web_App", projectUrl: "http://linkedin.com/posts/smitkanani55_webdevelopment-nodejs-expressjs-activity-7286345962657058816-VgVt/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD_ZFVABcUJqGMor8UuI5HVKwPomPjtIalE" }
             ];
+            
             const resumeData = {
                 summary: "Innovative and solution-oriented Computer Science enthusiast...",
                 projects: projects,
@@ -402,7 +633,13 @@
                 resumeUrl: "https://drive.google.com/uc?export=download&id=1GTJ8QzwtWTjSzILPC5rRFsSZ88SYLWyq"
             };
 
-            // --- DOM ELEMENTS ---
+            const musicTracks = [
+                { name: "Ambient Chillout", file: "https://cdn.pixabay.com/audio/2022/03/10/audio_4ea6ce0b98.mp3" },
+                { name: "Lofi Study Beat", file: "https://cdn.pixabay.com/audio/2022/05/27/audio_1808fbf07a.mp3" },
+                { name: "Upbeat Coding", file: "https://cdn.pixabay.com/audio/2022/03/22/audio_8ac5c0b8e9.mp3" },
+                { name: "Deep Focus", file: "https://cdn.pixabay.com/audio/2023/02/28/audio_c0c2c6c67e.mp3" }
+            ];
+
             const preloader = document.getElementById('preloader');
             const preloaderText = document.getElementById('preloader-text');
             const mainContent = document.getElementById('main-content');
@@ -424,7 +661,245 @@
             const chatInput = document.getElementById('chat-input');
             const chatSend = document.getElementById('chat-send');
 
-            // --- Asymmetrical Grid & 3D Tilt Logic ---
+            const gameCanvas = document.getElementById('game-canvas');
+            const gameCtx = gameCanvas.getContext('2d');
+            const startGameBtn = document.getElementById('start-game-btn');
+            const pauseGameBtn = document.getElementById('pause-game-btn');
+            const gameLevelEl = document.getElementById('game-level');
+            const gameScoreEl = document.getElementById('game-score');
+            const targetsHitEl = document.getElementById('targets-hit');
+            const targetsNeededEl = document.getElementById('targets-needed');
+            const gameInfoReveal = document.getElementById('game-info-reveal');
+
+            const audio = new Audio();
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const playIcon = document.getElementById('play-icon');
+            const pauseIcon = document.getElementById('pause-icon');
+            const currentTrackName = document.getElementById('current-track-name');
+            const trackList = document.getElementById('track-list');
+            let currentTrackIndex = -1;
+
+            let gameState = {
+                isRunning: false,
+                isPaused: false,
+                level: 1,
+                score: 0,
+                targetsHit: 0,
+                targetsNeeded: 5,
+                targets: [],
+                revealedInfo: []
+            };
+
+            function resizeCanvas() {
+                const container = gameCanvas.parentElement;
+                const maxWidth = Math.min(container.clientWidth, 800);
+                gameCanvas.width = maxWidth;
+                gameCanvas.height = Math.min(500, maxWidth * 0.625);
+                gameCanvas.style.width = maxWidth + 'px';
+                gameCanvas.style.height = gameCanvas.height + 'px';
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            function initMusicPlayer() {
+                musicTracks.forEach((track, index) => {
+                    const trackItem = document.createElement('div');
+                    trackItem.className = 'track-item';
+                    trackItem.innerHTML = `
+                        <p class="font-medium text-white">${track.name}</p>
+                        <p class="text-sm text-gray-400">Royalty-free track</p>
+                    `;
+                    trackItem.addEventListener('click', () => loadTrack(index));
+                    trackList.appendChild(trackItem);
+                });
+            }
+
+            function loadTrack(index) {
+                currentTrackIndex = index;
+                audio.src = musicTracks[index].file;
+                currentTrackName.textContent = musicTracks[index].name;
+                
+                document.querySelectorAll('.track-item').forEach((item, i) => {
+                    item.classList.toggle('active', i === index);
+                });
+                
+                audio.play().catch(e => console.log('Audio play prevented:', e));
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+            }
+
+            playPauseBtn.addEventListener('click', () => {
+                if (audio.paused) {
+                    if (currentTrackIndex === -1) {
+                        loadTrack(0);
+                    } else {
+                        audio.play();
+                        playIcon.classList.add('hidden');
+                        pauseIcon.classList.remove('hidden');
+                    }
+                } else {
+                    audio.pause();
+                    playIcon.classList.remove('hidden');
+                    pauseIcon.classList.add('hidden');
+                }
+            });
+
+            audio.addEventListener('ended', () => {
+                const nextIndex = (currentTrackIndex + 1) % musicTracks.length;
+                loadTrack(nextIndex);
+            });
+
+            function createTarget() {
+                const size = 30 + Math.random() * 20;
+                return {
+                    x: Math.random() * (gameCanvas.width - size),
+                    y: Math.random() * (gameCanvas.height - size),
+                    vx: (Math.random() - 0.5) * 3 * gameState.level,
+                    vy: (Math.random() - 0.5) * 3 * gameState.level,
+                    size: size,
+                    color: `hsl(${Math.random() * 360}, 70%, 60%)`
+                };
+            }
+
+            function startGame() {
+                gameState.isRunning = true;
+                gameState.isPaused = false;
+                gameState.targets = [];
+                const numTargets = 3 + gameState.level;
+                for (let i = 0; i < numTargets; i++) {
+                    gameState.targets.push(createTarget());
+                }
+                startGameBtn.disabled = true;
+                pauseGameBtn.disabled = false;
+                gameLoop();
+            }
+
+            function pauseGame() {
+                gameState.isPaused = !gameState.isPaused;
+                pauseGameBtn.textContent = gameState.isPaused ? 'Resume' : 'Pause';
+                if (!gameState.isPaused) gameLoop();
+            }
+
+            function updateGame() {
+                gameState.targets.forEach(target => {
+                    target.x += target.vx;
+                    target.y += target.vy;
+
+                    if (target.x <= 0 || target.x + target.size >= gameCanvas.width) {
+                        target.vx *= -1;
+                    }
+                    if (target.y <= 0 || target.y + target.size >= gameCanvas.height) {
+                        target.vy *= -1;
+                    }
+                });
+            }
+
+            function drawGame() {
+                gameCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
+                
+                gameState.targets.forEach(target => {
+                    gameCtx.fillStyle = target.color;
+                    gameCtx.beginPath();
+                    gameCtx.arc(target.x + target.size / 2, target.y + target.size / 2, target.size / 2, 0, Math.PI * 2);
+                    gameCtx.fill();
+                    
+                    gameCtx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                    gameCtx.lineWidth = 2;
+                    gameCtx.stroke();
+                });
+            }
+
+            function gameLoop() {
+                if (!gameState.isRunning || gameState.isPaused) return;
+                updateGame();
+                drawGame();
+                requestAnimationFrame(gameLoop);
+            }
+
+            function handleCanvasClick(e) {
+                if (!gameState.isRunning || gameState.isPaused) return;
+                
+                const rect = gameCanvas.getBoundingClientRect();
+                const scaleX = gameCanvas.width / rect.width;
+                const scaleY = gameCanvas.height / rect.height;
+                const x = (e.clientX - rect.left) * scaleX;
+                const y = (e.clientY - rect.top) * scaleY;
+
+                for (let i = gameState.targets.length - 1; i >= 0; i--) {
+                    const target = gameState.targets[i];
+                    const distance = Math.sqrt(
+                        Math.pow(x - (target.x + target.size / 2), 2) +
+                        Math.pow(y - (target.y + target.size / 2), 2)
+                    );
+                    
+                    if (distance < target.size / 2) {
+                        gameState.targets.splice(i, 1);
+                        gameState.targetsHit++;
+                        gameState.score += 10 * gameState.level;
+                        
+                        targetsHitEl.textContent = gameState.targetsHit;
+                        gameScoreEl.textContent = gameState.score;
+                        
+                        if (gameState.targetsHit >= gameState.targetsNeeded) {
+                            levelComplete();
+                        }
+                        break;
+                    }
+                }
+            }
+
+            function handleCanvasTouch(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                handleCanvasClick(touch);
+            }
+
+            function levelComplete() {
+                gameState.isRunning = false;
+                pauseGameBtn.disabled = true;
+                startGameBtn.disabled = false;
+                startGameBtn.textContent = 'Next Level';
+                
+                revealInfo();
+                
+                gameState.level++;
+                gameState.targetsHit = 0;
+                gameState.targetsNeeded = 5 + gameState.level;
+                
+                gameLevelEl.textContent = gameState.level;
+                targetsHitEl.textContent = 0;
+                targetsNeededEl.textContent = gameState.targetsNeeded;
+            }
+
+            function revealInfo() {
+                const infoCategories = [
+                    { title: "Skills", content: `Languages: ${resumeData.skills.languages}<br>Frameworks: ${resumeData.skills.frameworks}` },
+                    { title: "Education", content: resumeData.education },
+                    { title: "Achievements", content: resumeData.achievements.join('<br>') },
+                    { title: "Projects", content: resumeData.projects.map(p => p.title).join('<br>') },
+                    { title: "Certifications", content: resumeData.certifications.map(c => c.name).join('<br>') }
+                ];
+                
+                const currentLevel = gameState.level - 1;
+                if (currentLevel < infoCategories.length && !gameState.revealedInfo.includes(currentLevel)) {
+                    gameState.revealedInfo.push(currentLevel);
+                    const info = infoCategories[currentLevel];
+                    
+                    const revealDiv = document.createElement('div');
+                    revealDiv.className = 'info-reveal';
+                    revealDiv.innerHTML = `
+                        <h3 class="text-xl font-bold text-green-400 mb-2">🎉 Level ${gameState.level} Complete! Unlocked: ${info.title}</h3>
+                        <div class="text-gray-300">${info.content}</div>
+                    `;
+                    gameInfoReveal.appendChild(revealDiv);
+                }
+            }
+
+            startGameBtn.addEventListener('click', startGame);
+            pauseGameBtn.addEventListener('click', pauseGame);
+            gameCanvas.addEventListener('click', handleCanvasClick);
+            gameCanvas.addEventListener('touchstart', handleCanvasTouch);
+
             function renderProjects() {
                 let projectsHTML = '';
                 projects.forEach((p, index) => {
@@ -446,6 +921,8 @@
             }
 
             function init3DTilt() {
+                if (prefersReducedMotion) return;
+                
                 const cards = document.querySelectorAll('.project-card');
                 cards.forEach(card => {
                     const glare = card.querySelector('.glare');
@@ -476,7 +953,6 @@
             modal.addEventListener('click', e => e.target === modal && closeModal());
             document.addEventListener('keydown', e => e.key === 'Escape' && !modal.classList.contains('hidden') && closeModal());
 
-            // --- TERMINAL LOGIC ---
             const commandHistory = [];
             let historyIndex = -1;
             const welcomeMessage = `Welcome to my interactive portfolio!\nType 'help' to see the list of available commands.`;
@@ -595,7 +1071,6 @@
             });
             terminalSection.addEventListener('click', () => { if (!terminalInput.disabled) terminalInput.focus(); });
 
-            // --- CHATBOT LOGIC ---
             let isChatOpen = false;
             let chatHistory = [];
             const chatbotSystemPrompt = `You are Smit Kanani's AI assistant. Answer questions based on his resume: ${JSON.stringify(resumeData)}. If the user asks for the resume, respond ONLY with the exact phrase: "[DOWNLOAD_RESUME]". Be concise and helpful.`;
@@ -649,7 +1124,6 @@
             chatSend.addEventListener('click', handleChatSend);
             chatInput.addEventListener('keydown', e => e.key === 'Enter' && handleChatSend());
 
-            // --- SHARED GEMINI API FUNCTION (SECURE) ---
             async function callGeminiAPI(systemPrompt, conversationHistory = []) {
                 try {
                     const response = await fetch('/.netlify/functions/gemini', {
@@ -676,7 +1150,6 @@
                 }
             }
 
-            // --- Preloader Animation Logic ---
             function runPreloader() {
                 const lines = [
                     "Booting SmitOS v2.0...",
@@ -699,10 +1172,10 @@
                             if (charIndex < line.length) {
                                 lineEl.textContent += line.charAt(charIndex);
                                 charIndex++;
-                                setTimeout(typeChar, 10); // Faster typing
+                                setTimeout(typeChar, 10);
                             } else {
                                 currentLine++;
-                                setTimeout(typeLine, 50); // Faster delay between lines
+                                setTimeout(typeLine, 50);
                             }
                         }
                         typeChar();
@@ -712,14 +1185,100 @@
                             mainContent.classList.remove('hidden');
                             mainContent.classList.add('visible');
                             terminalInput.focus();
-                        }, 200); // Faster final delay
+                            initScrollAnimations();
+                        }, 200);
                     }
                 }
                 typeLine();
             }
 
-            // --- INITIALIZATION ---
+            function initScrollAnimations() {
+                if (prefersReducedMotion) return;
+
+                gsap.registerPlugin(ScrollTrigger);
+
+                gsap.from("#hero-section h1", {
+                    opacity: 0,
+                    y: 50,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+
+                gsap.from("#hero-section p", {
+                    opacity: 0,
+                    y: 30,
+                    duration: 1,
+                    delay: 0.3,
+                    ease: "power3.out"
+                });
+
+                gsap.from("#game-section", {
+                    scrollTrigger: {
+                        trigger: "#game-section",
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 0,
+                    y: 100,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+
+                gsap.from("#music-section", {
+                    scrollTrigger: {
+                        trigger: "#music-section",
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 0,
+                    x: -100,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+
+                gsap.from("#terminal-section", {
+                    scrollTrigger: {
+                        trigger: "#terminal-section",
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 0,
+                    scale: 0.9,
+                    duration: 1,
+                    ease: "back.out(1.7)"
+                });
+
+                gsap.from("#projects-section .section-title", {
+                    scrollTrigger: {
+                        trigger: "#projects-section",
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+
+                const projectCards = gsap.utils.toArray('.project-card');
+                projectCards.forEach((card, index) => {
+                    gsap.from(card, {
+                        scrollTrigger: {
+                            trigger: card,
+                            start: "top 90%",
+                            toggleActions: "play none none reverse"
+                        },
+                        opacity: 0,
+                        y: 100,
+                        duration: 0.8,
+                        delay: index * 0.1,
+                        ease: "power3.out"
+                    });
+                });
+            }
+
             renderProjects();
+            initMusicPlayer();
             printToTerminal(welcomeMessage);
             resizeInput();
             runPreloader();
